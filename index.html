@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Delivery</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 🔐 Login Protection -->
+<script>
+if(!localStorage.getItem("currentUser")){
+    alert("Please Login First!");
+    window.location.href="login.html";
+}
+</script>
+
+<!-- 🔓 Logout Button -->
+<button onclick="logout()">Logout</button>
+
+<h1>Online Food Delivery</h1>
+
+<!-- 🛒 Cart Count -->
+<h3 id="cart-count"></h3>
+
+<!-- 👋 Welcome Message -->
+<h3 id="welcome"></h3>
+
+<!-- 🔗 Navigation -->
+<a href="profile.html">Profile</a>
+
+<hr>
+
+<!-- 🍽 Restaurant Card -->
+<div class="restaurant-card">
+    <h3>Spicy Hub</h3>
+    <p>Indian Cuisine</p>
+    <button onclick="window.location.href='menu.html'">
+        View Menu
+    </button>
+</div>
+
+<!-- 👋 Welcome Script -->
+<script>
+const userData = JSON.parse(localStorage.getItem("currentUser"));
+if(userData){
+    document.getElementById("welcome").innerText =
+        "Welcome " + userData.name;
+}
+</script>
+
+<!-- 🛒 Cart Count Script -->
+<script>
+function updateCartCount(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    document.getElementById("cart-count").innerText =
+        "Cart Items: " + cart.length;
+}
+updateCartCount();
+</script>
+
+<!-- 📜 Footer -->
+<footer style="margin-top:30px;">
+    <hr>
+    <p style="text-align:center;">
+        © 2026 Online Food Delivery App
+    </p>
+</footer>
+
+<!-- 🔑 Auth JS (Only once) -->
+<script src="js/auth.js"></script>
+.......
+
+<footer style="margin-top:30px;">
+    <hr>
+    <p style="text-align:center;">
+        © 2026 Online Food Delivery App
+    </p> 
+</footer>
+
+</body>
+</html>
+
+
+</body>
+</html>

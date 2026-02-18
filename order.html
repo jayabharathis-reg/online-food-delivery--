@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <button onclick="clearOrders()">Clear All Orders</button>
+
+    <title>Your Orders</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button onclick="logout()">Logout</button>
+
+<script>
+if(!localStorage.getItem("currentUser")){
+    alert("Please Login First!");
+    window.location.href="login.html";
+}
+</script>
+
+<h2>Your Orders</h2>
+
+<div id="orders"></div>
+
+<script>
+const container = document.getElementById("orders");
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+if (orders.length === 0) {
+    container.innerHTML = "<p>No orders found.</p>";
+} else {
+
+    orders.forEach((order, index) => {
+
+        container.innerHTML += `<h3>Order ${index + 1}</h3>`;
+
+        order.items.forEach(item => {
+            container.innerHTML += `
+                <p>${item.name} - ₹${item.price}</p>
+            `;
+        });
+
+        container.innerHTML += `
+            <p><strong>Total: ₹${order.total}</strong></p>
+            <p>Status: ${order.status}</p>
+            <button onclick="markDelivered(${index})">
+                Mark Delivered
+            </button>
+            <hr>
+        `;
+    });
+}
+
+function markDelivered(index){
+    orders[index].status = "Delivered";
+    localStorage.setItem("orders", JSON.stringify(orders));
+    location.reload();
+}
+function clearOrders(){
+    localStorage.removeItem("orders");
+    location.reload();
+}
+
+</script>
+.......
+
+<footer style="margin-top:30px;">
+    <hr>
+    <p style="text-align:center;">
+        © 2026 Online Food Delivery App
+    </p> 
+</footer>
+
+</body>
+</html>
+
+
+</body>
+</html>

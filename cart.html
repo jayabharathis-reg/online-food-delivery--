@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button onclick="logout()">Logout</button>
+    <script>
+if(!localStorage.getItem("currentUser")){
+    alert("Please Login First!");
+    window.location.href="login.html";
+}
+</script>
+
+
+<h2>Your Cart</h2>
+
+<div id="cart-list"></div>
+
+<h3 id="total"></h3>
+
+<button onclick="checkout()">Checkout</button>
+
+<script src="js/cart.js"></script>
+.......
+
+<footer style="margin-top:30px;">
+    <hr>
+    <p style="text-align:center;">
+        © 2026 Online Food Delivery App
+    </p> 
+</footer>
+
+</body>
+</html>
+
+</body>
+</html>
